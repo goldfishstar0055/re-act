@@ -1,26 +1,137 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-bg: #1d1d1d;
+  --color-panel: #252525;
+  --color-panel-2: #2c2c2c;
+  --color-line: #393939;
+  --color-fg: #e8e8e8;
+  --color-sub: #999999;
+  --color-theme: #8975aa;
+  --color-principle: #b19a68;
+  --color-lesson: #558d78;
+  --color-record: #6584a8;
+  --color-conflict: #cf7777;
+  --color-done: #a2d4ad;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Segoe UI", sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #8975aa66;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #393939 transparent;
+}
+
+@layer components {
+.field {
+  width: 100%;
+  background: #1d1d1d;
+  border: 1px solid #393939;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  color: #e8e8e8;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus {
+  border-color: #8975aa;
+}
+.field::placeholder {
+  color: #6b6b6b;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #999;
+  margin-bottom: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13px;
+  border: 1px solid #393939;
+  color: #e8e8e8;
+  background: transparent;
+  transition: background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: #2f2f2f;
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn-primary {
+  background: #8975aa;
+  border-color: #8975aa;
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #9683b6;
+}
+.btn-ghost {
+  border-color: transparent;
+}
+.btn-danger {
+  color: #cf7777;
+  border-color: #cf777755;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #999;
+  transition: background 0.15s, color 0.15s;
+}
+.icon-btn:hover {
+  background: #2f2f2f;
+  color: #e8e8e8;
+}
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.anim-in {
+  animation: fade-up 0.18s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-in {
+    animation: none;
+  }
 }
